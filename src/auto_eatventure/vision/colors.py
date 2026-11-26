@@ -14,7 +14,22 @@ GREEN = [((35, 120, 120), (85, 255, 255))]
 def color_ratio(image_hsv, ranges):
   """Share (0-1) of pixels inside any of the (lower, upper) HSV
   ranges."""
+  mask = _mask(image_hsv, ranges)
+  return np.count_nonzero(mask) / mask.size
+
+
+def color_center(image_hsv, ranges, min_ratio):
+  """(x, y) in the middle of the pixels inside the HSV ranges (their
+  median), None when their share is below min_ratio."""
+  mask = _mask(image_hsv, ranges)
+  ys, xs = np.nonzero(mask)
+  if not mask.size or len(ys) / mask.size < min_ratio:
+    return None
+  return int(np.median(xs)), int(np.median(ys))
+
+
+def _mask(image_hsv, ranges):
   mask = np.zeros(image_hsv.shape[:2], np.uint8)
   for lower, upper in ranges:
     mask |= cv2.inRange(image_hsv, np.array(lower), np.array(upper))
-  return np.count_nonzero(mask) / mask.size
+  return mask

@@ -103,6 +103,8 @@ self._collect_adventures()                      # after start, every 5 h
 game.screen.capture()
 if self.late_dialogs.close_dialogs(game):       # first 60 s, every 15 s
   return
+if self._leave_other_event():                   # inside e.g. Moon
+  return
 if self._play_potion_shop():                    # every 30 min, if running
   return
 if self._accept_food_delivery():                # truck available
@@ -139,6 +141,7 @@ their `Timer` (`timer.py`) is due.
 | `HELPER_INVITE_ENABLED` and helper available | Invite the first helper | `helper_invite.is_available()`, `invite()` |
 | `COLLECT_ADVENTURES_ENABLED` and its timer due (first loop, then every 5 h) | Collect the free Adventures rewards | `adventures.collect()` |
 | `POPULAR_DISH_ENABLED` and its timer due | Select first dish as Popular Dish, Start + Stop at once | `popular_dish.select()` |
+| Inside an event the bot does not play (green event coin; e.g. Moon, entered by mistake on 2026-11-25 when it started during a renovation) | Leave it: the event's button (found by its green countdown), then Exit | `events.is_inside()`, `leave()` |
 | `POTION_SHOP_ENABLED` and its timer due (first loop, then every 30 min) | Enter the Potion Shop event and play it until it ends | `PotionShopWatch.play_if_due()` |
 
 ### Popular Dish (Masterchef quest farming, optional)
@@ -367,7 +370,9 @@ without a station icon (`found_nothing()`, reset by `found_work()`),
   bring the game to the foreground (`device.start_app()`), claim
   the "Restaurant Race ended!" reward if shown, close up
   to `RECOVERY_POPUP_CLOSE_TRIES` (3) dialogs by their red X (a dialog
-  may block the game) and tap the null spot, then reset
+  may block the game), tap "Open" of a first stand when it is shown
+  (e.g. "Welcome to the Moon!" of an event) and tap the null spot,
+  then reset
   `idle_loops` to 0, so this repeats once per ~50 empty
   loops (~4 min), not on every loop. `start_app()` only brings a
   running game to the foreground.

@@ -4,8 +4,8 @@ import logging
 
 from auto_eatventure import config
 from auto_eatventure.actions import (
-  adventures, boxes, food_delivery, helper_invite, levels, popular_dish,
-  popups, potion_shop, start_dialogs, stations, upgrades)
+  adventures, boxes, events, food_delivery, helper_invite, levels,
+  popular_dish, popups, potion_shop, start_dialogs, stations, upgrades)
 from auto_eatventure.actions.stale import StaleWatch
 from auto_eatventure.actions.start_dialogs import LateDialogWatch
 from auto_eatventure.logger import key_log
@@ -92,6 +92,8 @@ class GameLoop:
     game.screen.capture()
     if self.late_dialogs.close_dialogs(game):
       return
+    if self._leave_other_event():
+      return
     if config.POTION_SHOP_ENABLED and self._play_potion_shop():
       return
     if (config.FOOD_DELIVERY_ENABLED and self.food_delivery_timer.is_due()
@@ -171,6 +173,21 @@ class GameLoop:
     """Returns True when the bot was in the Potion Shop event (played
     until it left it): the restaurant is then found again."""
     if not self.potion_shop.play_if_due(self.game):
+      return False
+    self.stale.reset()
+    self.needs_reposition = True
+    return True
+
+  def _leave_other_event(self):
+    """Returns True when the bot was inside an event it does not play
+    (e.g. Moon, entered by mistake) and left it: the restaurant is
+    then found again."""
+    game = self.game
+    if not events.is_inside(game):
+      return False
+    if config.POTION_SHOP_ENABLED and potion_shop.is_available(game):
+      return False
+    if not events.leave(game):
       return False
     self.stale.reset()
     self.needs_reposition = True

@@ -223,6 +223,14 @@ adventure_reward_bg_roi = Top(Region(0, 395, 181, 621))
 adventure_reveal_tap = Point(610, 1356)
 adventure_summary_close_roi = Top(Region.around(Point(1118, 186), 56, 56))
 
+# ── Events the bot does not play (left when entered by mistake) ──────
+# The event's button is in the right column (its place depends on the
+# buttons above it); it is found by the green countdown under it and
+# tapped this much above the countdown. Its dialog is the Potion
+# Shop's (potion_shop_enter_exit).
+event_button_roi = Top(Region(1080, 280, 1220, 1250))
+event_button_above_countdown_y = 60
+
 # ── Potion Shop event ─────────────────────────────────────────────────
 # The event's cauldron button in the right column (main screen: 3rd
 # white button, inside the event: 2nd); its place depends on the

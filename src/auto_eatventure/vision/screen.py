@@ -4,7 +4,7 @@ import logging
 
 import cv2
 
-from auto_eatventure.coords.geometry import Region
+from auto_eatventure.coords.geometry import Point, Region
 from auto_eatventure.vision import (
   colors, level_label, matching, station_popup)
 
@@ -163,6 +163,16 @@ class Screen:
     image = region.crop(self.hsv)
     ratio = colors.color_ratio(image, ranges) if image.size else 0.0
     return _logged(f'Color ratio in {tuple(region)}', ratio)
+
+  def color_center(self, region, ranges, min_ratio):
+    """Point in the middle of the region's pixels in the HSV ranges,
+    None when their share of the region is below min_ratio."""
+    image = region.crop(self.hsv)
+    center = colors.color_center(image, ranges, min_ratio)
+    if center is not None:
+      center = Point(max(region.left, 0) + center[0],
+                     max(region.top, 0) + center[1])
+    return _logged(f'Color center in {tuple(region)}', center)
 
 
 def _logged(text, result):

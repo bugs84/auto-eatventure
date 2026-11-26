@@ -7,7 +7,8 @@ import time
 
 import cv2
 
-from auto_eatventure.actions import popups, race_reward, start_dialogs
+from auto_eatventure.actions import (
+  levels, popups, race_reward, start_dialogs)
 from auto_eatventure.android.device import GAME_ACTIVITY, GAME_PACKAGE
 from auto_eatventure.logger import LOG_DIR, key_log
 
@@ -103,6 +104,14 @@ class StaleWatch:
         break
       # The race dialog may have been under the closed popup
       race_reward.claim(game)
+    # "Open" of a first stand left on the screen (e.g. "Welcome to the
+    # Moon!" of an event entered by mistake, 2026-11-25); tapped only
+    # when seen
+    game.screen.capture()
+    if levels.is_open_button_shown(game):
+      log.info('Open button of a first stand shown, tapping it')
+      game.device.tap(game.coords.first_stand_open_button)
+      time.sleep(1)
     game.device.tap(game.null_spot)
     time.sleep(1)
     self._recoveries += 1
