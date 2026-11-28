@@ -25,10 +25,12 @@ class Screen:
   saw.
   """
 
-  def __init__(self, device, templates):
-    """templates: {name: Template}."""
+  def __init__(self, device, templates, history=None):
+    """templates: {name: Template}; history: ScreenHistory keeping the
+    screenshots of the last minutes, None = not kept."""
     self._device = device
     self._templates = templates
+    self.history = history
     self._digit_samples = level_label.load_digit_samples()
     self._char_samples = station_popup.load_char_samples()
     self.bgr = None
@@ -39,6 +41,8 @@ class Screen:
     """Take a new screenshot of the phone."""
     log.debug('Screenshot', stacklevel=2)
     self.bgr = self._device.screenshot()
+    if self.history:
+      self.history.add(self.bgr)
     self.gray = cv2.cvtColor(self.bgr, cv2.COLOR_BGR2GRAY)
     self.hsv = cv2.cvtColor(self.bgr, cv2.COLOR_BGR2HSV)
 

@@ -36,6 +36,10 @@ GEM_LIMIT = int(_text('GEM_LIMIT', '0'))
 # A number replacing the resolution-based template scale; empty = off
 TEMPLATE_SCALE_OVERRIDE = _text('TEMPLATE_SCALE_OVERRIDE')
 
+# Minutes of screenshots kept in logs/recent_screens/ for the analysis
+# of a stuck game; 0 = none
+SCREEN_HISTORY_MINUTES = int(_text('SCREEN_HISTORY_MINUTES', '0'))
+
 LOG_LEVEL = _text('LOG_LEVEL', 'INFO')
 LOG_FILE_LEVEL = _text('LOG_FILE_LEVEL', 'DEBUG')
 LOG_MAX_MB = int(_text('LOG_MAX_MB', '100'))

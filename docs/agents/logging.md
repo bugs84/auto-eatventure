@@ -32,6 +32,17 @@ Read in `config.py`.
 | `LOG_FILE_LEVEL` | `DEBUG` | File output verbosity |
 | `LOG_MAX_MB` | `100` | MB that `autoplay.log` and its gzipped old files take together |
 | `KEY_LOG_MAX_DAYS` | `365` | Days to keep the daily files of `key_events.log` |
+| `SCREEN_HISTORY_MINUTES` | `0` | Minutes of screenshots kept in `logs/recent_screens/` (`vision/screen_history.py`); 0 = none |
+
+## Screenshots of the Last Minutes
+
+With `SCREEN_HISTORY_MINUTES` set, every screenshot is saved half-size
+as a JPEG to `logs/recent_screens/`, named by its time like the lines
+of `autoplay.log`; older ones are deleted. When the game is stuck and
+restarted (`actions/stale.py`), they are moved to
+`logs/stuck_<time>_screens/` (the newest 5 folders are kept) next to
+the `stuck_<time>.png` of that moment: the taps of the log can be put
+on what the bot saw, e.g. to find what started an ad.
 
 ## Log Levels
 

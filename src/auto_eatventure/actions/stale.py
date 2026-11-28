@@ -132,6 +132,9 @@ class StaleWatch:
     that comes back), which should not happen."""
     game.screen.capture()
     screenshot = _save_screenshot(game)
+    if game.screen.history:
+      # What the bot saw and tapped before, e.g. what started an ad
+      screenshot += f' and the ones before in {game.screen.history.keep()}'
     log.critical('!!! GAME STUCK - %s. Restarting the game. This should '
                  'not happen: find out why (screenshot %s, this log '
                  'above) !!!', reason, screenshot)

@@ -11,6 +11,7 @@ from auto_eatventure.logger import key_log, setup_logging
 from auto_eatventure.coords import reference
 from auto_eatventure.coords.scaled import ScaledCoords
 from auto_eatventure.vision.screen import Screen
+from auto_eatventure.vision.screen_history import ScreenHistory
 from auto_eatventure.vision.templates import load_templates
 
 log = logging.getLogger(__name__)
@@ -39,7 +40,10 @@ def _connect():
            reference.REFERENCE_WIDTH, reference.REFERENCE_HEIGHT)
   coords = ScaledCoords(width, height)
   templates = load_templates(_template_scale(coords))
-  screen = Screen(device, templates)
+  history = None
+  if config.SCREEN_HISTORY_MINUTES:
+    history = ScreenHistory(config.SCREEN_HISTORY_MINUTES)
+  screen = Screen(device, templates, history)
   return Game(device, screen, coords)
 
 
@@ -72,6 +76,7 @@ def _log_features():
   for name, enabled in features:
     log.info('%s: %s', name, 'enabled' if enabled else 'disabled')
   log.info('Gem limit per event: %d', config.GEM_LIMIT)
+  log.info('Screenshots kept: last %d min', config.SCREEN_HISTORY_MINUTES)
   if config.POTION_SHOP_ENABLED:
     log.info('Potion Shop bottles (%s): %s',
              potion_orders.ORDERS_FILE,

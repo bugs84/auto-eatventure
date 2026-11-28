@@ -56,6 +56,7 @@ src/auto_eatventure/         # The only package (src layout)
   android/fast_input.py      # FastInput: taps through a monkey server
   vision/                    # Detection on screenshots
     screen.py                # Screen: last screenshot + find/has/...
+    screen_history.py        # ScreenHistory: screenshots of last minutes
     templates.py             # TEMPLATE_NAMES catalog, loading, resizing
     matching.py              # OpenCV template matching + DBSCAN
     colors.py                # HSV color ranges, color_ratio()
