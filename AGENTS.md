@@ -48,6 +48,7 @@ src/auto_eatventure/         # The only package (src layout)
     stale.py                 # StaleWatch: recovery + search swipes
     popular_dish.py, food_delivery.py, helper_invite.py, adventures.py
                              # Optional features (see .env-sample)
+    helper_ad.py             # Helper's ad button: looked at before a touch
     events.py                # Other events (Moon, ...): left when entered
     potion_shop.py           # Potion Shop: enter, leave, rewards, upgrades
     potion_shop_cauldron.py  # Potion Shop Cauldron: brewing, bottling

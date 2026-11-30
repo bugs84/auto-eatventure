@@ -67,6 +67,7 @@ __main__.py --- entry point (python -m auto_eatventure), calls main.run()
 | `actions/race_reward.py` | `claim()` | "Restaurant Race ended!" reward. |
 | `actions/stale.py` | `StaleWatch` | Recovery, restart of a stuck game and search swipes when nothing can be upgraded. |
 | `actions/popular_dish.py`, `food_delivery.py`, `helper_invite.py`, `adventures.py` | | Optional features (switches in `config.py`). |
+| `actions/helper_ad.py` | `may_touch()` | While a helper works, a new screenshot before a box / station touch on the place of the ad button "+4 min" of the helper's dialog; an open dialog is closed and the touch skipped. |
 | `actions/events.py` | `is_inside()`, `leave()` | Events the bot does not play (e.g. Moon): left when entered by mistake (event button found by its green countdown, then Exit). |
 | `actions/potion_shop.py` | `is_available()`, `is_inside()`, `enter()`, `close_outside_dialog()`, `is_completed()`, `leave()`, `buy_upgrades()`, `has_last_upgrade()` | Potion Shop event (optional): its button and dialog (Enter / Exit, rewards) and its Upgrades dialog. |
 | `actions/potion_shop_cauldron.py` | `can_brew()`, `is_cauldron_open()`, `brew()`, `bottle_or_brew()`, `bottle_all()`, `BREW_PLAN`, `LATE_PLAN`, `POTIONS` | Potion Shop Cauldron: claiming, brewing by plan, bottling. |

@@ -9,6 +9,8 @@ RED = [((0, 120, 150), (8, 255, 255)),
        ((172, 120, 150), (180, 255, 255))]
 # Green of the Potion Shop event coin and of its rewards' checks
 GREEN = [((35, 120, 120), (85, 255, 255))]
+# Blue of the helper button's countdown while it offers an ad
+HELPER_AD_BLUE = [((90, 100, 120), (125, 255, 255))]
 
 
 def color_ratio(image_hsv, ranges):

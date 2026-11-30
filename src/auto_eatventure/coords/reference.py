@@ -180,6 +180,11 @@ helper_button = Top(Point(side_button_tap_x, 434))
 # Search area of the "available" template (lower part of the button:
 # person's body + the empty line where a countdown / ad icon would be)
 helper_roi = Top(Region(0, 400, 170, 560))
+# The line under the person where the countdown of a working helper is
+helper_countdown_roi = Top(Region(25, 476, 129, 510))
+# The ad button "+4 min" of the helper's dialog (the dialog opens when
+# a tap hits the helper walking around the restaurant), with a margin
+helper_ad_button_area = Region(370, 1760, 852, 1940)
 
 # Search area of the first helper's Invite button in the "Invite a
 # helper" dialog. The area covers the first row, but not the second

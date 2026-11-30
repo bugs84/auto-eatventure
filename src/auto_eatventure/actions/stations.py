@@ -5,6 +5,7 @@ import logging
 import random
 import time
 
+from auto_eatventure.actions import helper_ad
 from auto_eatventure.coords.geometry import Point, Swipe
 from auto_eatventure.vision.upgrade_icons import find_upgrade_icons
 
@@ -35,30 +36,44 @@ def find_icons(game):
 
 def upgrade(game, icons):
   """Upgrade up to STATIONS_PER_LOOP stations, picked at random."""
-  coords = game.coords
   icons = random.sample(icons, len(icons))
   for icon in icons[:STATIONS_PER_LOOP]:
     log.info('Upgrading food item at (%d, %d)', *icon)
-    game.device.tap(Point(
-      icon.x + coords.station_tap_shift_x,
-      icon.y + coords.station_tap_offset_y + coords.station_tap_shift_y))
-    time.sleep(0.2)
+    _upgrade_one(game, icon)
 
-    hold = Point(
+
+def _upgrade_one(game, icon):
+  """Open the station's popup, hold its upgrade button, close the
+  popup. All three by the same screenshot, so none of them touches the
+  helper's ad button blindly (helper_ad); the rest is then left out."""
+  coords = game.coords
+  station = Point(
+    icon.x + coords.station_tap_shift_x,
+    icon.y + coords.station_tap_offset_y + coords.station_tap_shift_y)
+  hold = Point(
+    _away_from_side_buttons(
+      coords, icon.x + coords.better_food_hold_offset_x),
+    icon.y - coords.better_food_hold_offset_y)
+  if icon.y < coords.station_icon_tooltip_y:
+    close = Point(
       _away_from_side_buttons(
-        coords, icon.x + coords.better_food_hold_offset_x),
-      icon.y - coords.better_food_hold_offset_y)
-    game.device.long_press(hold, BETTER_FOOD_HOLD_MS)
-    time.sleep(0.4)
+        coords, icon.x - coords.better_food_tap_offset_x),
+      icon.y + coords.station_tap_offset_y)
+  else:
+    close = game.null_spot
 
-    if icon.y < coords.station_icon_tooltip_y:
-      game.device.tap(Point(
-        _away_from_side_buttons(
-          coords, icon.x - coords.better_food_tap_offset_x),
-        icon.y + coords.station_tap_offset_y))
-    else:
-      game.device.tap(game.null_spot)
-    time.sleep(0.2)
+  if not helper_ad.may_touch(game, station):
+    return
+  game.device.tap(station)
+  time.sleep(0.2)
+  if not helper_ad.may_touch(game, hold):
+    return
+  game.device.long_press(hold, BETTER_FOOD_HOLD_MS)
+  time.sleep(0.4)
+  if not helper_ad.may_touch(game, close):
+    return
+  game.device.tap(close)
+  time.sleep(0.2)
 
 
 def reposition_after_new_level(game, icons):
