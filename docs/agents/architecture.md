@@ -58,7 +58,7 @@ __main__.py --- entry point (python -m auto_eatventure), calls main.run()
 | `actions/game.py` | `Game` | Bundles `device`, `screen`, `coords` and `null_spot`; passed to every action function. |
 | `actions/start_dialogs.py` | `wait_until_ready()`, `close_dimming_dialogs()`, `LateDialogWatch` | Dialogs at the start of the bot. |
 | `actions/null_spot.py` | `place_below_top_bar()` | Places the null spot below the top bar at start. |
-| `actions/stations.py` | `find_icons()`, `upgrade()`, `reposition_after_new_level()`, `scroll_if_icons_too_high()` | Station upgrade icons and restaurant scrolling. |
+| `actions/stations.py` | `find_icons()`, `upgrade()`, `reposition_after_new_level()`, `scroll_if_icons_too_high()`, `scroll_from_right_buttons()` | Station upgrade icons and restaurant scrolling. |
 | `actions/upgrades.py` | `buy_if_available()` | Upgrades dialog. |
 | `actions/boxes.py` | `open_all()` | Food boxes. |
 | `actions/chests.py` | `open_all()` | Chests of a new level. |

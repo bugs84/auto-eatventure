@@ -126,6 +126,23 @@ better_food_tap_offset_x = 110
 # pinned to the left/right screen edges. Station taps are kept at least
 # this far from either edge to avoid triggering them.
 side_button_zone_width_x = 180
+# The right button column is wider: its event buttons (Treasure Truck,
+# ...) have red "!" badges sticking out to the left. With five buttons
+# the column reaches down to the stations and covers the right part of
+# a station popup's button; a hold 180 from the edge then opened the
+# Treasure Truck's offers instead of unlocking the station (LG stood
+# for hours on 2026-12-09 and -10).
+right_button_zone_width_x = 290
+# A station at the right wall has its icon this close to the right edge
+# (~170-185); the next stations are ~130 further. Beside the column the
+# tap on such a station lands on a button (the Treasure Truck right of
+# the icon), so the restaurant is first scrolled until the icon is below
+# the column: its end with five buttons (the number changes with the
+# running events; 1356 with the Treasure Truck last, 1416 with the race
+# flag above it) and this far below it.
+right_wall_icon_zone_width_x = 200
+right_button_column_bottom_y = Top(1450)
+right_button_column_clearance_y = 60
 
 # ── Restaurant scrolling ──────────────────────────────────────────────
 # Distance kept to 650px: the usable playfield height (excluding side

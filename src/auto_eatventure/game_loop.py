@@ -36,6 +36,9 @@ class GameLoop:
     self.late_dialogs = LateDialogWatch()
     # The first station icons of a level move the restaurant into place
     self.needs_reposition = True
+    # The last loop scrolled an icon away from the right buttons; not
+    # done twice in a row (a restaurant that cannot scroll that far)
+    self.scrolled_from_right_buttons = False
     self.popular_dish_timer = Timer()
     # After a level change no dish can be selected until the first
     # stand is open, i.e. until the first station upgrade
@@ -129,10 +132,21 @@ class GameLoop:
     self.stale.found_work()
     if stations.scroll_if_icons_too_high(self.game, icons):
       return
+    if self._scroll_from_right_buttons(icons):
+      return
     stations.upgrade(self.game, icons)
     if self.popular_dish_waits_for_upgrade:
       self.popular_dish_waits_for_upgrade = False
       self.popular_dish_timer.reset()
+
+  def _scroll_from_right_buttons(self, icons):
+    """Returns True when the restaurant was scrolled."""
+    if self.scrolled_from_right_buttons:
+      self.scrolled_from_right_buttons = False
+      return False
+    self.scrolled_from_right_buttons = (
+      stations.scroll_from_right_buttons(self.game, icons))
+    return self.scrolled_from_right_buttons
 
   def _no_station_to_upgrade(self):
     self.stale.found_nothing()

@@ -107,6 +107,38 @@ def scroll_if_icons_too_high(game, icons):
   return True
 
 
+def scroll_from_right_buttons(game, icons):
+  """Swipe the restaurant down until the topmost icon beside the right
+  button column is below it: there the tap on its station would open
+  a button's dialog instead (the Treasure Truck's offers).
+
+  Returns True when the restaurant was scrolled (the icons moved).
+  """
+  coords = game.coords
+  beside = [icon for icon in icons if _is_beside_right_buttons(coords, icon)]
+  if not beside:
+    return False
+  log.info('Adjusting layout — icon beside the right buttons')
+  top_icon = min(beside, key=lambda icon: icon.y)
+  swipe_x = coords.swipe_little_up.start.x
+  game.device.swipe(Swipe(
+    Point(swipe_x, top_icon.y),
+    Point(swipe_x, coords.right_button_column_bottom_y
+          + coords.right_button_column_clearance_y)))
+  time.sleep(3)
+  game.device.start_app()
+  time.sleep(1)
+  game.screen.capture()
+  return True
+
+
+def _is_beside_right_buttons(coords, icon):
+  """Whether the icon is at the right wall next to the right button
+  column."""
+  wall_x = coords.screen_width - coords.right_wall_icon_zone_width_x
+  return icon.x >= wall_x and icon.y < coords.right_button_column_bottom_y
+
+
 def _is_near_club_button(coords, icon):
   """Whether the icon's station box would overlap the club button
   (bottom-left corner), so it couldn't be opened."""
@@ -117,5 +149,6 @@ def _is_near_club_button(coords, icon):
 def _away_from_side_buttons(coords, x):
   """Nudge x toward the center, away from the side UI buttons
   (restaurant race, food boxes, etc.) pinned to the screen edges."""
-  margin = coords.side_button_zone_width_x
-  return max(margin, min(x, coords.screen_width - margin))
+  left = coords.side_button_zone_width_x
+  right = coords.screen_width - coords.right_button_zone_width_x
+  return max(left, min(x, right))

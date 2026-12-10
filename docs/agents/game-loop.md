@@ -496,7 +496,9 @@ random:
 3. Dismiss (null spot, or a tap left of the icon above
    `station_icon_tooltip_y`)
 
-Taps are kept `side_button_zone_width_x` away from the screen edges.
+Taps are kept `side_button_zone_width_x` away from the left screen edge
+and `right_button_zone_width_x` from the right one (its event buttons
+with red badges cover the right part of a station popup's button).
 `stations.find_icons()` ignores icons below `station_icon_max_y` and
 near the club button (bottom left).
 
@@ -506,6 +508,7 @@ near the club button (bottom left).
 |----------|---------|---------|
 | `stations.reposition_after_new_level()` | Swipe the topmost icon down to `station_icon_tooltip_y` | Once after a new level, when station icons first appear (`needs_reposition`) |
 | `stations.scroll_if_icons_too_high()` | Swipe up a little if an icon is near the top edge | Every loop with an icon at or above `station_icon_min_y` |
+| `stations.scroll_from_right_buttons()` | Swipe the restaurant down until an icon at the right wall is below the right button column (a tap beside it opens a button's dialog, e.g. the Treasure Truck) | A loop with an icon within `right_wall_icon_zone_width_x` of the right edge above `right_button_column_bottom_y`; not twice in a row |
 
 ## Popup Closing
 
