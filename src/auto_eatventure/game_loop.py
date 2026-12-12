@@ -125,11 +125,13 @@ class GameLoop:
     self.needs_reposition = True
 
   def _upgrade_stations(self, icons):
+    # Before the reposition too: the search swipe that found the icons
+    # would else be repeated in the next loop and move them away again
+    self.stale.found_work()
     if self.needs_reposition:
       stations.reposition_after_new_level(self.game, icons)
       self.needs_reposition = False
       return
-    self.stale.found_work()
     if stations.scroll_if_icons_too_high(self.game, icons):
       return
     if self._scroll_from_right_buttons(icons):
