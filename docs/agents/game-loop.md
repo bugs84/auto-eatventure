@@ -171,7 +171,8 @@ The screenshot of every loop iteration is checked (~15 ms) for an
 available delivery truck button in the left button column
 (`food_delivery.find_truck()`). If found,
 `food_delivery.accept()` taps it, verifies the "Food Delivery" dialog
-by the first order's Accept button and taps Accept. The dialog closes
+by the first order's Accept button (its height differs between
+dialog layouts) and taps it where found. The dialog closes
 by itself and the delivery completes without any further tap. The
 loop then ends (`return`), so its other steps are skipped.
 

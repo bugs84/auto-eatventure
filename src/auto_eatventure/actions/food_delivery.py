@@ -38,14 +38,15 @@ def accept(game, truck):
   game.device.tap(truck)
   time.sleep(DIALOG_DELAY_S)
   game.screen.capture()
-  if not _is_accept_shown(game):
+  button = _find_accept(game)
+  if button is None:
     log.info('Food Delivery dialog not found')
     popups.close_popup(game)
     return False
-  game.device.tap(game.coords.food_delivery_accept)
+  game.device.tap(button.center)
   time.sleep(DIALOG_DELAY_S)
   game.screen.capture()
-  if _is_accept_shown(game):
+  if _find_accept(game) is not None:
     log.info('Food Delivery dialog still open after Accept')
     popups.close_popup(game)
     return False
@@ -53,8 +54,9 @@ def accept(game, truck):
   return True
 
 
-def _is_accept_shown(game):
-  """Accept button of the first order in the dialog."""
-  return game.screen.has('food_delivery_accept',
-                         game.coords.food_delivery_accept_roi,
-                         ACCEPT_THRESHOLD)
+def _find_accept(game):
+  """Accept button of the first order in the dialog, or None. Its
+  height in the dialog differs (see food_delivery_accept_roi)."""
+  return game.screen.find('food_delivery_accept',
+                          game.coords.food_delivery_accept_roi,
+                          ACCEPT_THRESHOLD)
