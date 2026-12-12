@@ -137,11 +137,12 @@ right_button_zone_width_x = 290
 # (~170-185); the next stations are ~130 further. Beside the column the
 # tap on such a station lands on a button (the Treasure Truck right of
 # the icon), so the restaurant is first scrolled until the icon is below
-# the column: its end with five buttons (the number changes with the
-# running events; 1356 with the Treasure Truck last, 1416 with the race
-# flag above it) and this far below it.
+# the column and this far below it. The column's end changes with the
+# running events: with five buttons 1356 (the Treasure Truck last) or
+# 1416 (the race flag above it), with six buttons 1565 (the truck last,
+# seen 2026-12-12), so ~1625 with the flag too.
 right_wall_icon_zone_width_x = 200
-right_button_column_bottom_y = Top(1450)
+right_button_column_bottom_y = Top(1660)
 right_button_column_clearance_y = 60
 
 # ── Restaurant scrolling ──────────────────────────────────────────────

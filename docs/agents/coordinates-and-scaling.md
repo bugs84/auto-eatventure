@@ -126,6 +126,6 @@ An unknown name raises `AttributeError` naming `coords/reference.py`.
 | `side_button_zone_width_x` | 180 | Station taps keep this far from the left screen edge |
 | `right_button_zone_width_x` | 290 | Station taps keep this far from the right screen edge (event buttons with badges) |
 | `right_wall_icon_zone_width_x` | 200 | Icons this close to the right edge are at the right wall, beside the button column |
-| `right_button_column_bottom_y` | Top(1450) | End of the right button column with five buttons; wall icons above it are scrolled below it |
+| `right_button_column_bottom_y` | Top(1660) | End of the right button column with six buttons; wall icons above it are scrolled below it |
 
 The DBSCAN pixel distance (`CLUSTER_MAX_DISTANCE = 10`, not scaled) is in `vision/matching.py`.
