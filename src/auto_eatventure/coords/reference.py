@@ -60,6 +60,8 @@ null_spot_below_top_bar_y = 22
 # ── Start dialogs ─────────────────────────────────────────────────────
 
 close_offline_earnings = Point(974, 1012)
+# "Close Game" of "Restart required!", after "Use Cloud" (cloud save)
+cloud_save_close_game_button = Point(610, 1576)
 
 # ── Upgrades dialog ───────────────────────────────────────────────────
 

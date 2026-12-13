@@ -15,6 +15,38 @@ orchestration.
 `ScaledCoords` and scaled templates, `Device.start_app()`, the start
 dialogs and the null spot (below), then `GameLoop(game).run()`.
 
+## Cloud save (on request)
+
+When the account was played on another phone, the game offers that
+progress at its next start ("Cloud Save found!": Use Local / Use
+Cloud). The bot loads it when the file `use_cloud_save` (empty, in the
+project root) exists at its start - `cloud_save.load()`, called by
+`run()` before everything else:
+
+1. The game is force-stopped and started (the dialog comes only after
+   a start of the game).
+2. Up to `DIALOG_TIMEOUT_S` (10 min; the dialog came 4 s to 7 min
+   after the first start dialog was closed) the screenshot is checked
+   every 3 s for the dialog's title. Until then Offline Earnings and
+   dialogs with a red X ("While you were away...") are closed; the
+   title is looked for first, so no X is tapped on the dialog itself.
+3. "Use Cloud" is tapped where its template matches, never blindly.
+   Without the button (an older game than the one that saved shows
+   "Update your game to load this progress!") the bot logs an ERROR
+   key event and ends; the request file stays, so every start tries
+   again and the local progress is not played meanwhile.
+4. "Restart required!" follows: "Close Game" is tapped (blindly after
+   20 s, when the title is gone), the game force-stopped, the request
+   file deleted and the start goes on as usual (`start_app()`,
+   `wait_until_ready()`). Key event `CLOUD SAVE - Loaded, game
+   restarted`.
+
+Without the dialog in time (nothing newer in the cloud) the request
+file is deleted too and the bot plays the local progress (`WARNING -
+No cloud save offered`). Without the file a "Cloud Save found!" dialog
+is not handled: the bot must not run on a phone while the account is
+played on another one. Notes: `experiments/cloud_save/NOTES.md`.
+
 ## Startup (`wait_until_ready`)
 
 Before the loop, `start_dialogs.wait_until_ready()` polls every 5 s

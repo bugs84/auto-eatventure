@@ -111,3 +111,31 @@ Rule of thumb: before the account is played on another phone, the
 Xiaomi's bot (and its watchdog) must be stopped and the game closed;
 afterwards the cloud save is loaded as above before the bot starts,
 else both phones overwrite each other's save.
+
+## Automated (2026-12-13)
+
+`actions/cloud_save.py`: the bot loads the cloud save at its start when
+the file `use_cloud_save` exists in the project root (see "Cloud save"
+in `docs/agents/game-loop.md`). First run, on the Xiaomi
+(Eatventure 1.56.0), started 18:02:28:
+
+- 18:02:33 game force-stopped and started; no dialog with a red X came
+  before (by hand an hour earlier Offline Earnings came first and the
+  cloud dialog 4 s after its X).
+- 18:03:05 "Cloud Save found!" (title score 0.996; Local "5026 - Los
+  Angeles / Cafe", Cloud "... / Yogurt House",
+  `cs_09_cloud_save_found_2026-12-13.png`), Use Cloud found (0.98) and
+  tapped at (755, 1620).
+- 18:03:10 "Restart required!" (`cs_08_restart_required_2026-12-13.png`),
+  Close Game tapped at (541, 1393), game force-stopped, request file
+  deleted, key event `CLOUD SAVE - Loaded, game restarted`.
+- 18:03:42 bot started in the Yogurt House (Offline Earnings after the
+  reload closed by its X as usual).
+
+The red X template scores 0.54 on "Cloud Save found!" and the Use Cloud
+template ~0.6 on the red Use Local button (threshold 0.9).
+
+Not seen with the automation: the "Update your game to load this
+progress!" variant (the bot then logs an ERROR key event and ends at
+every start until the game is updated), a start without the dialog
+(10 min wait, then the local progress is played).

@@ -2,7 +2,7 @@
 
 import logging
 
-from auto_eatventure.actions import null_spot, start_dialogs
+from auto_eatventure.actions import cloud_save, null_spot, start_dialogs
 from auto_eatventure.actions.game import Game
 from auto_eatventure.android.device import Device
 from auto_eatventure import config, potion_orders
@@ -23,6 +23,8 @@ def run():
                 config.LOG_MAX_MB, config.KEY_LOG_MAX_DAYS)
   log.info('START - Bot started')
   game = _connect()
+  if cloud_save.is_requested():
+    cloud_save.load(game)
   game.device.start_app()
   start_dialogs.wait_until_ready(game)
   key_log.info('START - Bot started')

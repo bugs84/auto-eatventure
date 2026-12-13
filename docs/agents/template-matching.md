@@ -64,6 +64,7 @@ All templates are in `matching_screenshots/` and listed (file name without `.png
 | `welcome_city_okay.png` | `levels.is_welcome_okay_shown()` ("Welcome to <city>" after fly) | HSV | 0.9 |
 | `settings.png` | `start_dialogs.wait_until_ready()`, `adventures.collect()` (main screen) | HSV | 0.8 |
 | `offline_earnings.png` | `start_dialogs.wait_until_ready()` | HSV | 0.8 |
+| `cloud_save_title.png`, `cloud_save_use_cloud.png`, `cloud_save_close_game.png` | `cloud_save.load()` ("Cloud Save found!", its green "Use Cloud" - the red "Use Local" beside it scores ~0.6 -, "Close Game" of "Restart required!") | HSV | 0.8 (Use Cloud 0.9) |
 | `race_ended_title.png`, `race_claim.png` | `race_reward.claim()` ("Restaurant Race ended!"; Claim searched only below the title) | HSV | 0.8 |
 | `box.png`, `box2.png` | `boxes.open_all()` | BGR multi | 0.7 |
 | `go_next_level_icon.png` | `levels.go_to_next_level()` | HSV | 0.95 |

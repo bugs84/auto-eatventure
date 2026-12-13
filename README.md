@@ -222,6 +222,14 @@ Optional features are switched on / off in `.env` (see `.env-sample`). The helpe
 | `FOOD_DELIVERY_ENABLED="1"` | Accepts **Food Delivery** orders: whenever the delivery truck button (top-left) is available, opens it and accepts the first order. The delivery completes by itself, then a ~3 min cooldown follows. Useful mainly to complete the Food Delivery quest. |
 | `COLLECT_ADVENTURES_ENABLED="0"` | Turns **off** collecting the free **Adventures** rewards (on by default): right after the start and then every 5 hours, opens "Events" (party popper, top-right) and completes the last level of Zeus' Feast and Hangry Pirates while they still have keys. Runs offered for an ad are never used. |
 
+### Cloud save (after playing on another phone)
+
+When you played the account on another phone, stop the bot before and
+create an empty file `use_cloud_save` in the project root before you
+start it again (Linux: `touch use_cloud_save`). The bot then restarts
+the game, picks **Use Cloud** in the "Cloud Save found!" dialog,
+restarts the game once more and plays on; the file is deleted. Without
+it the bot would play the old local progress.
 
 ## Documentation
 

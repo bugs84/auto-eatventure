@@ -38,6 +38,7 @@ src/auto_eatventure/         # The only package (src layout)
   actions/                   # Game actions, one module per feature
     game.py                  # Game: device + screen + coords + null_spot
     start_dialogs.py         # wait_until_ready, LateDialogWatch
+    cloud_save.py            # Cloud save loaded at start, when asked
     null_spot.py             # Spot tapped to close station popups
     stations.py              # Station upgrade icons: find, upgrade, scroll
     upgrades.py              # Upgrades dialog (red badge)

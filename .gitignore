@@ -8,6 +8,7 @@ logs/
 potion_orders.txt
 potion_orders.txt.tmp
 potion_shop_next_visit.txt
+use_cloud_save
 
 # Local only, not in the repository: screenshots, working notes and the
 # launchers and watchdogs of the machine that runs the bots
