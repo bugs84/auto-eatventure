@@ -22,10 +22,11 @@ RECOVERY_LOOPS = 50
 SEARCH_SWIPE_LOOPS = 15
 SEARCH_SWIPE_EVERY = 5
 # Number of consecutive swipes in the same direction before reversing.
-# Kept high enough that repeats * swipe distance (650px) still covers
-# the same total travel as the old single 1285px swipe used to, so a
-# full stale-swipe cycle still reaches the top/bottom of a tall level.
-SWIPES_PER_DIRECTION = 7
+# Kept high enough that repeats * swipe distance (650px) reaches the
+# top/bottom of the tallest level: 7 ended ~400px above the bottom of
+# the last Paris level on a 2:1 screen, with the last station's icon
+# at the club button forever (2026-12-13); 8 would be enough there.
+SWIPES_PER_DIRECTION = 9
 # Red X popups closed at most when recovering (stacked dialogs)
 RECOVERY_POPUP_CLOSE_TRIES = 3
 # Recoveries in a row without a station upgrade between them after

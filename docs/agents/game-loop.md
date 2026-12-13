@@ -402,10 +402,11 @@ without a station icon (`found_nothing()`, reset by `found_work()`),
   recoveries at the earliest, so a game that stays stuck isn't
   restarted over and over.
 
-Swipe pattern cycles through 7 down-swipes then 7 up-swipes
-(`SWIPES_PER_DIRECTION = 7`), each 650px at reference resolution —
-chosen so the total distance per direction still spans a tall level
-before reversing.
+Swipe pattern cycles through 9 down-swipes then 9 up-swipes
+(`SWIPES_PER_DIRECTION = 9`), each 650px at reference resolution —
+chosen so the total distance per direction spans the tallest level
+before reversing (7 stopped short of the bottom of the last Paris
+level, so its last station was never reached).
 
 ## Error Recovery
 
