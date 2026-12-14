@@ -1,4 +1,5 @@
-"""Food Delivery: accepting the first order, mainly for a quest."""
+"""Food Delivery: accepting the first order, mainly for a quest; the
+receipt of a completed order is claimed before."""
 
 import logging
 import time
@@ -17,6 +18,7 @@ PAUSE_S = 60
 # Time for the Food Delivery dialog to open / close
 DIALOG_DELAY_S = 1.5
 ACCEPT_THRESHOLD = 0.9
+CLAIM_THRESHOLD = 0.9
 
 
 def find_truck(game):
@@ -30,7 +32,8 @@ def find_truck(game):
 
 
 def accept(game, truck):
-  """Open Food Delivery and accept the first order.
+  """Open Food Delivery, claim the receipt of the completed order and
+  accept the first order.
 
   The dialog closes by itself after Accept. Returns True when the
   order was accepted.
@@ -38,6 +41,7 @@ def accept(game, truck):
   game.device.tap(truck)
   time.sleep(DIALOG_DELAY_S)
   game.screen.capture()
+  _claim_receipt(game)
   button = _find_accept(game)
   if button is None:
     log.info('Food Delivery dialog not found')
@@ -52,6 +56,21 @@ def accept(game, truck):
     return False
   log.info('Food Delivery accepted (first order)')
   return True
+
+
+def _claim_receipt(game):
+  """Tap Claim of "Order completed!", when shown: it covers the first
+  order until the receipt of the last delivery is claimed (dialog
+  with the receipt counter only)."""
+  button = game.screen.find('food_delivery_claim',
+                            game.coords.food_delivery_claim_roi,
+                            CLAIM_THRESHOLD)
+  if button is None:
+    return
+  game.device.tap(button.center)
+  time.sleep(DIALOG_DELAY_S)
+  game.screen.capture()
+  log.info('Food Delivery receipt claimed')
 
 
 def _find_accept(game):

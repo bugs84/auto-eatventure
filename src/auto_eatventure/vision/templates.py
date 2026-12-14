@@ -22,6 +22,7 @@ TEMPLATE_NAMES = (
   'fly_next_city_icon',
   'food_delivery_accept',
   'food_delivery_available',
+  'food_delivery_claim',
   'go_next_level_icon',
   'helper_available',
   'helper_invite',

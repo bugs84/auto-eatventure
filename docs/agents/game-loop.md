@@ -208,6 +208,18 @@ dialog layouts) and taps it where found. The dialog closes
 by itself and the delivery completes without any further tap. The
 loop then ends (`return`), so its other steps are skipped.
 
+In the dialog with the receipt counter (title "Delivery", tabs
+Delivery / Upgrades; on one phone since 2026-12-09) a finished
+delivery leaves "Order completed!" with a **Claim** button over the
+first order. The truck looks available then too, so the same
+`accept()` first taps Claim where found (one receipt) and accepts the
+next order after it. Receipts are not spent by the bot (Upgrades tab).
+
+The receipt of a finished delivery waits over a renovation and a
+flight and is claimed on the next level. Only a flight within ~25 s
+of an Accept ends the still running order without a receipt (2 of
+203 orders); the bot does not wait for it.
+
 - Truck states: available (black, nothing under it), running (black +
   green "N/M"), cooldown (grey + "Xm Ys", ~3 min), unavailable (grey)
 - The button moves up when the button above it is missing, so it is

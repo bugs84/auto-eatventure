@@ -93,3 +93,72 @@ the dialog and tries again after the 60 s pause.
 - Second renovation 11:50:54, cooldown started ~11:50:29: again the
   delivery (accepted 11:50:02) finished ~30 s after Accept. Deliveries
   are short, so a renovation rarely hits a running one.
+
+## Receipts: "Order completed!" Claim (2026-12-13)
+
+Since 2026-12-09 ~23:00 one phone (Xiaomi, Eatventure 1.56.0) has
+another dialog: title "Delivery", a receipt counter top-left and the
+tabs Delivery / Upgrades at the bottom; the other phone (same game
+version) still has the old one. The bot accepted nothing there for
+four days (~700 "Food Delivery dialog not found" a day): a finished
+delivery leaves a card "Order completed!" with the receipt count and
+a blue **Claim** button over the first order, and the Accept of the
+first order is not there until Claim is tapped.
+
+Screenshots (local only, 1080x2400): `fd_08_order_completed.png`,
+`fd_09_after_claim.png`, `fd_10_upgrades_first_free.png`,
+`fd_11_upgrades_one_unlocked.png`, `fd_12_cash_magnet.png`,
+`fd_13_info.png`, `fd_14_truck_states.png`.
+
+- Claim at ~(540, 1422): the counter goes up by 1, the card is gone
+  within 1 s and the three orders show (first Accept at ~(540, 950));
+  the dialog stays open.
+- One order by hand, 23:29:21 Accept (dialog closes by itself):
+  "0/22" ... "16/22" 23:29:30, done before 23:29:33 (12 s). Then the
+  truck is grey with the countdown from 3 min and a red "!" badge,
+  from 23:32:31 black with the badge and nothing under it = looks
+  available; the dialog opened then shows "Order completed!".
+  So Claim comes once per order, at the next opening.
+- Info screen (the "i" beside the title): Accept an order -> Finish
+  the delivery -> Get receipts -> Upgrade deliveries with receipts.
+- Upgrades tab: 9 hidden cards ("?"). The first Unlock was Free
+  (taken by hand: "Cash Magnet" Level 1, delivery orders give 3 % more
+  cash; upgrade to 6 % for 7 receipts), the next Unlock costs 5
+  receipts. A red "!" on the tab / truck = something to claim or buy.
+  The Upgrades tab does not open while "Order completed!" is shown.
+
+Implementation: `food_delivery._claim_receipt()` in `accept()`, after
+the dialog opens: Claim found (template `food_delivery_claim` from
+`fd_08` [1378:1468, 425:655], HSV, 0.9, area
+`food_delivery_claim_roi`) -> tap, 1.5 s, new screenshot, then Accept
+as before. Scores: 0.961 on the card, <= 0.74 elsewhere (0.53 on the
+Upgrades tab, 0.74 on "Use Cloud" of the cloud save dialog, outside
+the area). Receipts are not spent by the bot.
+
+First night with the Claim (2026-12-13 23:36 - 2026-12-14 03:30):
+61 receipts claimed, 62 orders accepted. Twice (01:13, 03:01) no
+Accept was in the area right after Claim (score 0.31) nor at the next
+opening a minute later (no Claim then either); the third opening
+accepted an order. What the dialog showed then is not known (no
+screenshot); the bot closes it by its X and tries again after 60 s.
+
+## Receipt and level changes (2026-12-14)
+
+203 orders accepted by the bot from 2026-12-13 23:36 to 2026-12-14
+12:37 (Xiaomi), 200 receipts claimed at the next opening:
+
+- Renovation between Accept and the next opening: 81 of 81 claimed
+  (the shortest 22 s after Accept).
+- Flight to the next city: 15 of 17 claimed, in the new city. The two
+  lost ones had the Fly tap 6 s and 23 s after Accept (the dialog in
+  the new city had no "Order completed!", the first order's Accept at
+  once); kept ones from 30 s. So a flight ends a running order
+  without a receipt, a finished one keeps it.
+- One order without any level change had no Claim at the next opening
+  either (12:33, cooldown seen after it; a screenshot took 88 s then).
+  Not explained.
+
+Decision (user, 2026-12-14): 3 lost of 203 is not worth more code.
+A wait before the flight (sleep until 60 s after the last Accept; 5
+of the 17 flights came within 60 s of one) was written and taken out
+again the same day.

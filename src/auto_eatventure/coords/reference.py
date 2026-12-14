@@ -191,11 +191,15 @@ first_dish_candidates = (
 food_delivery_roi = Top(Region(0, 283, 226, 960))
 
 # Search area of the Accept button of the first order in the "Delivery"
-# dialog. The button is at y ~1171; in the dialog with the ticket
+# dialog. The button is at y ~1171; in the dialog with the receipt
 # counter and the Delivery / Upgrades tabs (seen on one phone since
 # 2026-12-09) the orders are ~90 higher, at ~1080. The second order is
 # ~490 lower, outside the area.
 food_delivery_accept_roi = Region(463, 1001, 757, 1250)
+
+# Search area of the Claim button of "Order completed!" (at ~1608),
+# which covers the first order in the dialog with the receipt counter
+food_delivery_claim_roi = Region(400, 1470, 820, 1750)
 
 # ── Invite a Helper ───────────────────────────────────────────────────
 # Helper (person) button, the top one in the left button column
