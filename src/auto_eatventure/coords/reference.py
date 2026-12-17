@@ -101,6 +101,9 @@ upgrade_arrow_max_height_y = 48
 # off the red badge of the bottom Upgrades button, which looks like a
 # station upgrade icon (~2474)
 station_icon_max_y = Bottom(2200)
+# Icons from this y down are that red badge, not a station's icon (a
+# station's icon was seen down to 2437, 2026-12-16)
+bottom_bar_badge_min_y = Bottom(2450)
 # Icons below this y AND within the left side button zone are ignored
 # (their station box may overlap the club button in the bottom-left
 # corner)

@@ -8,7 +8,7 @@ import time
 import cv2
 
 from auto_eatventure.actions import (
-  levels, popups, race_reward, start_dialogs)
+  levels, popups, race_reward, start_dialogs, stations)
 from auto_eatventure.android.device import GAME_ACTIVITY, GAME_PACKAGE
 from auto_eatventure.logger import LOG_DIR, key_log
 
@@ -149,7 +149,10 @@ class StaleWatch:
     self._recoveries = 0
 
   def _search_swipe(self, game):
-    """Scroll the restaurant down, later up, to search for stations."""
+    """Scroll the restaurant down, later up, to search for stations;
+    to an icon seen below the tappable area at once."""
+    if stations.scroll_to_low_icon(game):
+      return
     cycle_position = self._swipes % (SWIPES_PER_DIRECTION * 2)
     if cycle_position < SWIPES_PER_DIRECTION:
       swipe = game.coords.swipe_down

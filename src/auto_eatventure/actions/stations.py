@@ -21,17 +21,24 @@ BETTER_FOOD_HOLD_MS = 6000
 def find_icons(game):
   """Points of the station upgrade icons that can be tapped (none on
   a screen dimmed by a dialog)."""
-  coords = game.coords
-  icons = find_upgrade_icons(
-    game.screen.hsv, coords.upgrade_arrow_min_height_y,
-    coords.upgrade_arrow_max_height_y)
-  tappable = [icon for icon in icons
-              if icon.y <= coords.station_icon_max_y
-              and not _is_near_club_button(coords, icon)]
+  icons = _all_icons(game)
+  tappable = [icon for icon in icons if _is_tappable(game.coords, icon)]
   log.debug('Station icons %s, tappable %s',
             [tuple(icon) for icon in icons],
             [tuple(icon) for icon in tappable])
   return tappable
+
+
+def _all_icons(game):
+  coords = game.coords
+  return find_upgrade_icons(
+    game.screen.hsv, coords.upgrade_arrow_min_height_y,
+    coords.upgrade_arrow_max_height_y)
+
+
+def _is_tappable(coords, icon):
+  return (icon.y <= coords.station_icon_max_y
+          and not _is_near_club_button(coords, icon))
 
 
 def upgrade(game, icons):
@@ -77,14 +84,20 @@ def _upgrade_one(game, icon):
 
 
 def reposition_after_new_level(game, icons):
-  """Swipe the topmost icon down to the tooltip boundary.
+  """Swipe the topmost icon to the tooltip boundary; at the right
+  wall below the right buttons (the Treasure Truck hid it there and
+  the station was never upgraded, 2026-12-16).
 
   Called once after a new level starts, when icons are first found.
   """
   log.info('Repositioning layout after new level')
+  coords = game.coords
   top_icon = min(icons, key=lambda icon: icon.y)
-  game.device.swipe(Swipe(
-    top_icon, Point(top_icon.x, game.coords.station_icon_tooltip_y)))
+  if _is_at_right_wall(coords, top_icon):
+    target_y = _below_right_buttons_y(coords)
+  else:
+    target_y = coords.station_icon_tooltip_y
+  game.device.swipe(Swipe(top_icon, Point(top_icon.x, target_y)))
   time.sleep(3)
   game.device.start_app()
   time.sleep(3)
@@ -123,8 +136,7 @@ def scroll_from_right_buttons(game, icons):
   swipe_x = coords.swipe_little_up.start.x
   game.device.swipe(Swipe(
     Point(swipe_x, top_icon.y),
-    Point(swipe_x, coords.right_button_column_bottom_y
-          + coords.right_button_column_clearance_y)))
+    Point(swipe_x, _below_right_buttons_y(coords))))
   time.sleep(3)
   game.device.start_app()
   time.sleep(1)
@@ -132,11 +144,60 @@ def scroll_from_right_buttons(game, icons):
   return True
 
 
+def scroll_to_low_icon(game):
+  """Swipe the restaurant up until the topmost icon below the tappable
+  area (find_icons()) is in it. Returns True when there was one.
+
+  A search swipe throws a short restaurant from one end to the other:
+  the icon of a station at the right wall was either too low or behind
+  the right buttons, never between (2026-12-16).
+  """
+  coords = game.coords
+  low = _low_icons(game)
+  if not low:
+    # The pulsing icon is not found on every screenshot
+    game.screen.capture()
+    low = _low_icons(game)
+  if not low:
+    return False
+  top_icon = min(low, key=lambda icon: icon.y)
+  rise_y = top_icon.y - _below_right_buttons_y(coords)
+  if rise_y <= 0:
+    return False
+  log.info('Adjusting layout — icon too low at (%d, %d)', *top_icon)
+  # From inside the restaurant, not from the bottom bar's buttons
+  start = Point(coords.swipe_little_up.start.x, coords.station_icon_max_y)
+  game.device.swipe(Swipe(start, Point(start.x, start.y - rise_y)))
+  time.sleep(3)
+  return True
+
+
+def _low_icons(game):
+  """Icons below the tappable area, without the red badge of the
+  bottom Upgrades button."""
+  coords = game.coords
+  return [icon for icon in _all_icons(game)
+          if not _is_tappable(coords, icon)
+          and icon.y < coords.bottom_bar_badge_min_y]
+
+
 def _is_beside_right_buttons(coords, icon):
   """Whether the icon is at the right wall next to the right button
   column."""
+  return (_is_at_right_wall(coords, icon)
+          and icon.y < coords.right_button_column_bottom_y)
+
+
+def _is_at_right_wall(coords, icon):
   wall_x = coords.screen_width - coords.right_wall_icon_zone_width_x
-  return icon.x >= wall_x and icon.y < coords.right_button_column_bottom_y
+  return icon.x >= wall_x
+
+
+def _below_right_buttons_y(coords):
+  """The y where an icon at the right wall is clear of the right
+  button column."""
+  return (coords.right_button_column_bottom_y
+          + coords.right_button_column_clearance_y)
 
 
 def _is_near_club_button(coords, icon):

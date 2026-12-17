@@ -59,7 +59,7 @@ __main__.py --- entry point (python -m auto_eatventure), calls main.run()
 | `actions/start_dialogs.py` | `wait_until_ready()`, `close_dimming_dialogs()`, `LateDialogWatch` | Dialogs at the start of the bot. |
 | `actions/cloud_save.py` | `is_requested()`, `load()` | Loads the cloud save (progress played on another phone) at the bot's start when the file `use_cloud_save` exists. |
 | `actions/null_spot.py` | `place_below_top_bar()` | Places the null spot below the top bar at start. |
-| `actions/stations.py` | `find_icons()`, `upgrade()`, `reposition_after_new_level()`, `scroll_if_icons_too_high()`, `scroll_from_right_buttons()` | Station upgrade icons and restaurant scrolling. |
+| `actions/stations.py` | `find_icons()`, `upgrade()`, `reposition_after_new_level()`, `scroll_if_icons_too_high()`, `scroll_from_right_buttons()`, `scroll_to_low_icon()` | Station upgrade icons and restaurant scrolling. |
 | `actions/upgrades.py` | `buy_if_available()` | Upgrades dialog. |
 | `actions/boxes.py` | `open_all()` | Food boxes. |
 | `actions/chests.py` | `open_all()` | Chests of a new level. |
