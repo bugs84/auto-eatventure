@@ -8,7 +8,7 @@ from auto_eatventure.coords.geometry import Region
 
 log = logging.getLogger(__name__)
 
-# Title / Claim templates score 0.96-1.00, <= 0.57 on all other screens
+# Title / Claim templates score 0.97-1.00, <= 0.68 on all other screens
 TEMPLATE_THRESHOLD = 0.8
 CLAIM_DELAY_S = 1.5
 # The templates match a dimmed dialog too; Claim is tapped only when
