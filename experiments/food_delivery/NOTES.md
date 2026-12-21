@@ -141,6 +141,7 @@ Accept was in the area right after Claim (score 0.31) nor at the next
 opening a minute later (no Claim then either); the third opening
 accepted an order. What the dialog showed then is not known (no
 screenshot); the bot closes it by its X and tries again after 60 s.
+Explained 2026-12-21: a VIP order was on top, see below.
 
 ## Receipt and level changes (2026-12-14)
 
@@ -162,3 +163,24 @@ Decision (user, 2026-12-14): 3 lost of 203 is not worth more code.
 A wait before the flight (sleep until 60 s after the last Accept; 5
 of the 17 flights came within 60 s of one) was written and taken out
 again the same day.
+
+## VIP order on top (2026-12-21)
+
+The user saw the bot not taking an order. Screenshot (local only):
+`fd_15_vip_order.png`. The first order is sometimes a **VIP** one
+(pink card, reward in gems, e.g. 14): it has only Reject and an
+Accept with the ad icon, at ~(679, 956) on 1080x2400; the plain
+Accept of the other orders is at x ~541 (y 956 / 1385 / 1814). The
+old area held only the first order's plain Accept, so the bot closed
+the dialog and tried again each minute until the VIP order was gone
+(2 - 3 min; 8 of 129 attempts on 2026-12-21, 13 - 22 a day before).
+
+Fix: `_find_accept()` looks in the areas of all three orders
+(`food_delivery_accept_rois`) and takes the first plain Accept. The
+ad Accept is never tapped: its center is 138 px right of the plain
+one, outside the areas (centers x 506 - 574 fit), and it scores 0.87
+< 0.9 even when searched on the whole screen.
+
+Verified live (Xiaomi) 14:44:45: Claim, first area 0.312, second
+0.963 -> tapped, dialog closed; the next opening 14:47:47 had "Order
+completed!" (receipt claimed) and a plain first order again.

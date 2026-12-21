@@ -1,5 +1,5 @@
-"""Food Delivery: accepting the first order, mainly for a quest; the
-receipt of a completed order is claimed before."""
+"""Food Delivery: accepting an order, mainly for a quest; the receipt
+of a completed order is claimed before."""
 
 import logging
 import time
@@ -33,7 +33,7 @@ def find_truck(game):
 
 def accept(game, truck):
   """Open Food Delivery, claim the receipt of the completed order and
-  accept the first order.
+  accept the first order that needs no ad.
 
   The dialog closes by itself after Accept. Returns True when the
   order was accepted.
@@ -54,7 +54,7 @@ def accept(game, truck):
     log.info('Food Delivery dialog still open after Accept')
     popups.close_popup(game)
     return False
-  log.info('Food Delivery accepted (first order)')
+  log.info('Food Delivery accepted')
   return True
 
 
@@ -74,8 +74,15 @@ def _claim_receipt(game):
 
 
 def _find_accept(game):
-  """Accept button of the first order in the dialog, or None. Its
-  height in the dialog differs (see food_delivery_accept_roi)."""
-  return game.screen.find('food_delivery_accept',
-                          game.coords.food_delivery_accept_roi,
-                          ACCEPT_THRESHOLD)
+  """Accept button of the first order that has a plain one, or None.
+
+  A VIP order (gems) has only an Accept for an ad, beside the place of
+  the plain one: it is passed over. The orders' height in the dialog
+  differs (see food_delivery_accept_rois).
+  """
+  for region in game.coords.food_delivery_accept_rois:
+    button = game.screen.find('food_delivery_accept', region,
+                              ACCEPT_THRESHOLD)
+    if button is not None:
+      return button
+  return None

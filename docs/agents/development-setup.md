@@ -57,8 +57,9 @@ TEMPLATE_SCALE_OVERRIDE=""
 # complete the Masterchef "select a popular dish" quest. Default off.
 POPULAR_DISH_ENABLED="0"
 
-# Optional: "1" = accept the first Food Delivery order whenever one is
-# available (mainly for the Food Delivery quest). Default off.
+# Optional: "1" = accept the first Food Delivery order that needs no
+# ad whenever one is available (mainly for the Food Delivery quest).
+# Default off.
 FOOD_DELIVERY_ENABLED="0"
 
 # Optional: "0" = don't invite the first helper whenever one can be

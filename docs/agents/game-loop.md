@@ -169,7 +169,7 @@ their `Timer` (`timer.py`) is due.
 | `loops % NEXT_LEVEL_CHECK_LOOPS == 0` (10), no station icon | Check next level / city | `levels.go_to_next_level()` |
 | `loops % POPUP_CHECK_LOOPS == 0` (150) | Close accidental popups | `popups.close_popup()` |
 | First 60 s, every 15 s | Close late start dialogs (dimmed screen) | `LateDialogWatch.close_dialogs()` |
-| `FOOD_DELIVERY_ENABLED` and truck available | Accept the first Food Delivery order | `food_delivery.find_truck()`, `accept()` |
+| `FOOD_DELIVERY_ENABLED` and truck available | Accept a Food Delivery order (the first without an ad) | `food_delivery.find_truck()`, `accept()` |
 | `HELPER_INVITE_ENABLED` and helper available | Invite the first helper | `helper_invite.is_available()`, `invite()` |
 | `COLLECT_ADVENTURES_ENABLED` and its timer due (first loop, then every 5 h) | Collect the free Adventures rewards | `adventures.collect()` |
 | `POPULAR_DISH_ENABLED` and its timer due | Select first dish as Popular Dish, Start + Stop at once | `popular_dish.select()` |
@@ -203,8 +203,11 @@ The screenshot of every loop iteration is checked (~15 ms) for an
 available delivery truck button in the left button column
 (`food_delivery.find_truck()`). If found,
 `food_delivery.accept()` taps it, verifies the "Food Delivery" dialog
-by the first order's Accept button (its height differs between
-dialog layouts) and taps it where found. The dialog closes
+by an order's Accept button (its height differs between dialog
+layouts) and taps it where found: the first of the three orders that
+has a plain Accept. A VIP order (gems as the reward) has only an
+Accept for an ad, beside the place of the plain one; it is passed
+over and the next order is taken. The dialog closes
 by itself and the delivery completes without any further tap. The
 loop then ends (`return`), so its other steps are skipped.
 

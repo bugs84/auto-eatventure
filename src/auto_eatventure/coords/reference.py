@@ -193,12 +193,16 @@ first_dish_candidates = (
 # above it is missing, so it is searched in this area.
 food_delivery_roi = Top(Region(0, 283, 226, 960))
 
-# Search area of the Accept button of the first order in the "Delivery"
-# dialog. The button is at y ~1171; in the dialog with the receipt
-# counter and the Delivery / Upgrades tabs (seen on one phone since
-# 2026-12-09) the orders are ~90 higher, at ~1080. The second order is
-# ~490 lower, outside the area.
-food_delivery_accept_roi = Region(463, 1001, 757, 1250)
+# Search areas of the plain Accept button of the three orders in the
+# "Delivery" dialog, top to bottom (485 apart). The first one is at
+# y ~1171; in the dialog with the receipt counter and the Delivery /
+# Upgrades tabs (seen on one phone since 2026-12-09) the orders are ~90
+# higher, at ~1080. A VIP order has only an Accept for an ad, ~155 to
+# the right: outside the areas.
+food_delivery_accept_rois = (
+  Region(463, 1001, 757, 1250),
+  Region(463, 1486, 757, 1735),
+  Region(463, 1971, 757, 2220))
 
 # Search area of the Claim button of "Order completed!" (at ~1608),
 # which covers the first order in the dialog with the receipt counter
