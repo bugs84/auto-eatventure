@@ -21,6 +21,11 @@ RECOVERY_LOOPS = 50
 # to search for stations, then every SEARCH_SWIPE_EVERY loops
 SEARCH_SWIPE_LOOPS = 15
 SEARCH_SWIPE_EVERY = 5
+# Loops without a station to upgrade before the restaurant is scrolled
+# to an icon seen below the tappable area. Sooner than the search: a
+# cheap station affordable again every 5-10 loops kept it from ever
+# starting, the stations below waited over an hour (2026-12-26).
+LOW_ICON_LOOPS = 5
 # Number of consecutive swipes in the same direction before reversing.
 # Kept high enough that repeats * swipe distance (650px) reaches the
 # top/bottom of the tallest level: 7 ended ~400px above the bottom of
@@ -77,6 +82,8 @@ class StaleWatch:
       self.idle_loops = 0
       if self._recover(game):
         return True
+    if self.idle_loops == LOW_ICON_LOOPS:
+      stations.scroll_to_low_icon(game)
     if (self.idle_loops >= SEARCH_SWIPE_LOOPS
         and self.idle_loops % SEARCH_SWIPE_EVERY == 0):
       self._search_swipe(game)

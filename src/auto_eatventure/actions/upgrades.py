@@ -11,8 +11,9 @@ log = logging.getLogger(__name__)
 # The red badge pulses (size, tilt), which made template matching miss
 # ~1/3 of the frames, so its red pixels are counted. It covers ~21-30%
 # of its area, 0% when it is not shown; red food in customers' bubbles
-# behind the area reached ~5%.
-BADGE_MIN_RATIO = 0.12
+# behind the area reached ~5%, a station's red icon behind it ~12-17%
+# (taken for the badge, it opened the dialog on every loop).
+BADGE_MIN_RATIO = 0.18
 # Buy button of the first row: blue while affordable, grey when not
 # (bought upgrades leave the list, so the next one moves to the first
 # row)

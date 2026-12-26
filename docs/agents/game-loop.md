@@ -411,6 +411,10 @@ Handled by `StaleWatch` in `actions/stale.py`. The loop counts loops
 without a station icon (`found_nothing()`, reset by `found_work()`),
 `check()` acts on the count at the start of every loop:
 
+- **`idle_loops == LOW_ICON_LOOPS`** (5): `scroll_to_low_icon()`, when
+  a station's icon is seen below the tappable area. A cheap station
+  affordable again every 5-10 loops can keep the search below from ever
+  starting.
 - **`idle_loops >= SEARCH_SWIPE_LOOPS`** (15), every
   `SEARCH_SWIPE_EVERY` (5th) loop after: swipe pattern to reveal
   hidden elements
@@ -558,7 +562,7 @@ near the club button (bottom left).
 | `stations.reposition_after_new_level()` | Swipe the topmost icon to `station_icon_tooltip_y`; an icon at the right wall to below the right button column instead (it was hidden behind the buttons there) | Once after a new level, when station icons first appear (`needs_reposition`) |
 | `stations.scroll_if_icons_too_high()` | Swipe up a little if an icon is near the top edge | Every loop with an icon at or above `station_icon_min_y` |
 | `stations.scroll_from_right_buttons()` | Swipe the restaurant down until an icon at the right wall is below the right button column (a tap beside it opens a button's dialog, e.g. the Treasure Truck) | A loop with an icon within `right_wall_icon_zone_width_x` of the right edge above `right_button_column_bottom_y`; not twice in a row |
-| `stations.scroll_to_low_icon()` | Swipe the restaurant up until the topmost icon below `station_icon_max_y` (not the bottom bar's red badges, from `bottom_bar_badge_min_y` down) is below the right button column | Before a stale search swipe, in its place when such an icon is seen |
+| `stations.scroll_to_low_icon()` | Swipe the restaurant up until the topmost icon below `station_icon_max_y` (not the bottom bar's red badges, from `bottom_bar_badge_min_y` down) is below the right button column | After `LOW_ICON_LOOPS` (5) idle loops; before a stale search swipe, in its place when such an icon is seen |
 
 ## Popup Closing
 

@@ -85,7 +85,7 @@ pixels in an HSV range is measured with `Screen.color_ratio()`):
 
 | Element | Detection | Color | Min ratio |
 |---------|-----------|-------|-----------|
-| Red badge on the upgrade button | `upgrades._has_badge()` | red | 0.12 |
+| Red badge on the upgrade button | `upgrades.has_badge()` | red | 0.18 |
 | Red X (close) of the Upgrades dialog | `upgrades._is_dialog_open()` | red | 0.4 |
 | First row's buy button in the Upgrades dialog | `upgrades._is_first_affordable()` | blue (grey = too expensive) | 0.3 |
 | Red X of the "Events" dialog / an adventure's level dialog / the reward summary | `adventures._is_events_dialog_open()`, `_is_level_dialog_open()`, `_is_summary()` | red | 0.5 |
