@@ -30,7 +30,7 @@ def may_touch(game, point):
   """False when a touch of the point could start the ad: the helper's
   dialog was open (it is closed now). A new screenshot is taken only for
   a point on the ad button while a helper is here."""
-  if not _is_on_ad_button(game, point) or not _is_helper_here(game):
+  if not is_on_ad_button(game, point) or not _is_helper_here(game):
     return True
   time.sleep(DIALOG_DELAY_S)
   game.screen.capture()
@@ -42,7 +42,9 @@ def may_touch(game, point):
   return False
 
 
-def _is_on_ad_button(game, point):
+def is_on_ad_button(game, point):
+  """The place of the ad button in the helper's and the Investor's
+  dialog."""
   area = game.coords.helper_ad_button_area
   return (area.left <= point.x < area.right
           and area.top <= point.y < area.bottom)

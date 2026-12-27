@@ -61,7 +61,7 @@ __main__.py --- entry point (python -m auto_eatventure), calls main.run()
 | `actions/null_spot.py` | `place_below_top_bar()` | Places the null spot below the top bar at start. |
 | `actions/stations.py` | `find_icons()`, `upgrade()`, `reposition_after_new_level()`, `scroll_if_icons_too_high()`, `scroll_from_right_buttons()`, `scroll_to_low_icon()` | Station upgrade icons and restaurant scrolling. |
 | `actions/upgrades.py` | `buy_if_available()` | Upgrades dialog. |
-| `actions/boxes.py` | `open_all()` | Food boxes. |
+| `actions/boxes.py` | `open_all()` | Food boxes; of those on the place of an ad button only one per screenshot (the Investor behind it opens his offer). |
 | `actions/chests.py` | `open_all()` | Chests of a new level. |
 | `actions/levels.py` | `go_to_next_level()`, `tap_welcome_okay()`, `tap_open_button()` | Renovate / fly to the next city and the dialogs after it. |
 | `actions/popups.py` | `close_popup()`, `is_screen_dimmed()` | Red X popups, dimmed screen. |
